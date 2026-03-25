@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Utility Hub Pro</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #4f46e5, #3b82f6);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    overflow-x: auto;
+    background: white;
+    padding: 10px;
+}
+
+.tabs button {
+    border: none;
+    background: #e2e8f0;
+    margin-right: 8px;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.tabs button.active {
+    background: #4f46e5;
+    color: white;
+}
+
+/* Container */
+.container {
+    padding: 15px;
+}
+
+/* Cards */
+.card {
+    display: none;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.card.active {
+    display: block;
+}
+
+/* Inputs */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+}
+
+button.action {
+    margin-top: 12px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #4f46e5;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #111827;
+}
+
+/* ToDo */
+li {
+    margin-top: 8px;
+    padding: 8px;
+    background: #e2e8f0;
+    border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<header>Daily Utility Hub Pro</header>
+
+<div class="tabs">
+<button onclick="showTab('calc')" class="active">Calculator</button>
+<button onclick="showTab('age')">Age</button>
+<button onclick="showTab('bmi')">BMI</button>
+<button onclick="showTab('emi')">EMI</button>
+<button onclick="showTab('interest')">Interest</button>
+<button onclick="showTab('todo')">To-Do</button>
+<button onclick="showTab('note')">Notes</button>
+</div>
+
+<div class="container">
+
+<!-- Calculator -->
+<div id="calc" class="card active">
+<h3>Calculator</h3>
+<input id="calcInput" placeholder="e.g. 5+5*2">
+<button class="action" onclick="calculate()">Calculate</button>
+<div class="result" id="calcResult"></div>
+</div>
+
+<!-- Age -->
+<div id="age" class="card">
+<h3>Age Calculator</h3>
+<input type="date" id="dob">
+<button class="action" onclick="calcAge()">Calculate</button>
+<div class="result" id="ageResult"></div>
+</div>
+
+<!-- BMI -->
+<div id="bmi" class="card">
+<h3>BMI Calculator</h3>
+<input id="weight" placeholder="Weight (kg)">
+<input id="height" placeholder="Height (m)">
+<button class="action" onclick="calcBMI()">Calculate</button>
+<div class="result" id="bmiResult"></div>
+</div>
+
+<!-- EMI -->
+<div id="emi" class="card">
+<h3>Loan EMI</h3>
+<input id="loan" placeholder="Loan Amount">
+<input id="rate" placeholder="Interest Rate (%)">
+<input id="time" placeholder="Years">
+<button class="action" onclick="calcEMI()">Calculate</button>
+<div class="result" id="emiResult"></div>
+</div>
+
+<!-- Interest -->
+<div id="interest" class="card">
+<h3>Simple Interest</h3>
+<input id="p" placeholder="Principal">
+<input id="r" placeholder="Rate">
+<input id="t" placeholder="Time">
+<button class="action" onclick="calcInterest()">Calculate</button>
+<div class="result" id="intResult"></div>
+</div>
+
+<!-- ToDo -->
+<div id="todo" class="card">
+<h3>To-Do List</h3>
+<input id="todoInput" placeholder="Add task">
+<button class="action" onclick="addTodo()">Add</button>
+<ul id="todoList"></ul>
+</div>
+
+<!-- Notes -->
+<div id="note" class="card">
+<h3>Notepad</h3>
+<textarea id="noteArea" rows="6"></textarea>
+</div>
+
+</div>
+
+<script>
+
+// Tabs
+function showTab(id) {
+    document.querySelectorAll(".card").forEach(c => c.classList.remove("active"));
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+
+    document.getElementById(id).classList.add("active");
+    event.target.classList.add("active");
+}
+
+// Calculator
+function calculate() {
+    try {
+        calcResult.innerText = eval(calcInput.value);
+    } catch {
+        calcResult.innerText = "Invalid";
+    }
+}
+
+// Age
+function calcAge() {
+    let dob = new Date(document.getElementById("dob").value);
+    let age = new Date(Date.now() - dob.getTime()).getUTCFullYear() - 1970;
+    ageResult.innerText = age + " years";
+}
+
+// BMI
+function calcBMI() {
+    let w = weight.value;
+    let h = height.value;
+    bmiResult.innerText = (w / (h*h)).toFixed(2);
+}
+
+// EMI
+function calcEMI() {
+    let p = loan.value;
+    let r = rate.value / 1200;
+    let n = time.value * 12;
+    let emi = (p*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+    emiResult.innerText = emi.toFixed(2);
+}
+
+// Interest
+function calcInterest() {
+    intResult.innerText = (p.value*r.value*t.value)/100;
+}
+
+// ToDo
+function addTodo() {
+    let li = document.createElement("li");
+    li.textContent = todoInput.value;
+    todoList.appendChild(li);
+    todoInput.value = "";
+}
+
+// Notes Save
+noteArea.value = localStorage.getItem("note") || "";
+
+noteArea.addEventListener("input", () => {
+    localStorage.setItem("note", noteArea.value);
+});
+
+</script>
+
+</body>
+</html>
